@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🇮🇳 India — The Pride of a Billion Hearts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --saffron: #FF9933;
+            --saffron-d: rgba(255,153,51,.12);
+            --saffron-glow: rgba(255,153,51,.25);
+            --white: #FFFFFF;
+            --india-green: #138808;
+            --green-d: rgba(19,136,8,.12);
+            --green-glow: rgba(19,136,8,.25);
+            --navy: #000080;
+            --bg: #0a0a0a;
+            --bg2: #111;
+            --bg3: #1a1a1a;
+            --card: #151515;
+            --card-h: #1c1c1c;
+            --bdr: #222;
+            --bdr-hi: #333;
+            --tx: #f0f0f0;
+            --tx2: #999;
+            --tx3: #666;
+            --r: 16px;
+            --rl: 20px;
+            --t: .25s cubic-bezier(.4,0,.2,1);
+            --sans: 'Inter', system-ui, sans-serif;
+            --serif: 'Playfair Display', Georgia, serif;
+        }
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:var(--sans);background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.7;overflow-x:hidden}
+        body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+            background:radial-gradient(ellipse 80% 40% at 50% 0%,var(--saffron-d),transparent 60%),
+                        radial-gradient(ellipse 80% 40% at 50% 100%,var(--green-d),transparent 60%),
+                        radial-gradient(ellipse 40% 30% at 50% 50%,rgba(255,255,255,.02),transparent)}
+        a{color:var(--saffron);text-decoration:none;transition:color var(--t)}
+        a:hover{color:var(--white)}
+        [id]{scroll-margin-top:80px}
+
+        /* Tricolor top bar */
+        .tricolor-bar{height:4px;background:linear-gradient(90deg,var(--saffron) 0%,var(--saffron) 33.33%,var(--white) 33.33%,var(--white) 66.66%,var(--india-green) 66.66%,var(--india-green) 100%);position:fixed;top:0;left:0;right:0;z-index:200}
+
+        /* Nav */
+        header{position:sticky;top:4px;z-index:100;background:rgba(10,10,10,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr)}
+        .nav{max-width:1100px;margin:0 auto;padding:0 1.5rem;height:60px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+        .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;white-space:nowrap}
+        .logo-flag{font-size:1.4rem}
+        .nav-links{display:flex;gap:4px}
+        .nav-links a{padding:6px 14px;border-radius:8px;font-size:.82rem;font-weight:600;color:var(--tx2);transition:all var(--t)}
+        .nav-links a:hover,.nav-links a.active{color:var(--saffron);background:var(--saffron-d)}
+
+        /* Hero */
+        .hero{max-width:1100px;margin:0 auto;padding:6rem 1.5rem 4rem;text-align:center;position:relative}
+        .ashoka{font-size:4rem;margin-bottom:1.5rem;filter:drop-shadow(0 0 30px var(--saffron-glow));animation:ashokaPulse 4s ease-in-out infinite}
+        @keyframes ashokaPulse{0%,100%{filter:drop-shadow(0 0 30px var(--saffron-glow))}50%{filter:drop-shadow(0 0 50px var(--saffron-glow)) drop-shadow(0 0 80px var(--green-glow))}}
+        .hero h1{font-family:var(--serif);font-size:clamp(2.5rem,7vw,4.5rem);font-weight:900;line-height:1.1;margin-bottom:1rem;letter-spacing:-.01em}
+        .hero h1 .line1{color:var(--saffron);text-shadow:0 0 40px var(--saffron-glow)}
+        .hero h1 .line2{color:var(--tx);-webkit-text-stroke:0}
+        .hero h1 .line3{background:linear-gradient(90deg,var(--india-green),#1db954);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .hero-subtitle{font-size:1.15rem;color:var(--tx2);max-width:650px;margin:0 auto 1rem;line-height:1.8;font-weight:400}
+        .hero-sanskrit{font-family:var(--serif);font-size:1.3rem;color:var(--saffron);font-style:italic;margin-top:1.5rem;opacity:.8}
+        .hero-tricolor{width:200px;height:6px;background:linear-gradient(90deg,var(--saffron),var(--white),var(--india-green));border-radius:3px;margin:2rem auto 0}
+
+        /* Stats */
+        .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;max-width:800px;margin:0 auto;padding:0 1.5rem}
+        .stat{text-align:center;padding:1.5rem .5rem;background:var(--card);border:1px solid var(--bdr);border-radius:var(--rl)}
+        .stat-num{font-size:2rem;font-weight:900;background:linear-gradient(135deg,var(--saffron),var(--india-green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .stat-label{font-size:.78rem;color:var(--tx2);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-top:.2rem}
+
+        /* Section */
+        .section{max-width:1100px;margin:0 auto;padding:4rem 1.5rem}
+        .section-tag{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem}
+        .section-tag.saffron{color:var(--saffron)}
+        .section-tag.green{color:var(--india-green)}
+        .section h2{font-family:var(--serif);font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;margin-bottom:.5rem;letter-spacing:-.01em}
+        .section .desc{color:var(--tx2);font-size:1rem;margin-bottom:2rem;max-width:700px;line-height:1.7}
+
+        /* Anthem section */
+        .anthem-hero{max-width:1100px;margin:0 auto;padding:2rem 1.5rem 4rem}
+        .anthem-text{font-family:var(--serif);font-size:clamp(1rem,2.5vw,1.5rem);text-align:center;color:var(--tx2);line-height:2.2;margin-bottom:3rem;max-width:800px;margin-left:auto;margin-right:auto}
+        .anthem-text .highlight{color:var(--saffron);font-weight:700}
+
+        /* Video grid */
+        .video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem}
+        .video-card{background:var(--card);border:1px solid var(--bdr);border-radius:var(--rl);overflow:hidden;transition:all var(--t)}
+        .video-card:hover{border-color:var(--bdr-hi);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+        .video-wrap{position:relative;padding-bottom:56.25%;background:#000}
+        .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+        .video-info{padding:1.2rem 1.4rem}
+        .video-info h4{font-size:.95rem;font-weight:700;margin-bottom:.3rem;line-height:1.4}
+        .video-info p{color:var(--tx2);font-size:.83rem;line-height:1.5}
+        .video-badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-bottom:.6rem}
+        .badge-anthem{background:var(--saffron-d);color:var(--saffron);border:1px solid rgba(255,153,51,.2)}
+        .badge-movie{background:var(--green-d);color:var(--india-green);border:1px solid rgba(19,136,8,.2)}
+        .badge-speech{background:rgba(0,0,128,.15);color:#6688ff;border:1px solid rgba(0,0,128,.2)}
+        .badge-iconic{background:rgba(255,215,0,.1);color:#ffd700;border:1px solid rgba(255,215,0,.15)}
+
+        /* Featured (full-width) */
+        .video-featured{margin-bottom:1.5rem}
+        .video-featured .video-wrap{padding-bottom:50%}
+        .video-featured .video-info{padding:1.5rem 1.8rem}
+
+        /* Quote cards */
+        .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem}
+        .quote{background:var(--card);border:1px solid var(--bdr);border-radius:var(--rl);padding:2rem;position:relative;overflow:hidden;transition:all var(--t)}
+        .quote:hover{border-color:var(--bdr-hi)}
+        .quote::before{content:'"';position:absolute;top:-10px;left:10px;font-size:6rem;color:var(--saffron);opacity:.15;font-family:var(--serif);line-height:1}
+        .quote blockquote{font-family:var(--serif);font-size:1.05rem;font-weight:500;line-height:1.7;margin-bottom:1rem;position:relative;z-index:1}
+        .quote cite{font-style:normal;font-size:.82rem;color:var(--tx3);font-weight:600}
+
+        /* Pride facts */
+        .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+        .fact{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:1.5rem;display:flex;gap:1rem;align-items:flex-start;transition:all var(--t)}
+        .fact:hover{border-color:var(--bdr-hi)}
+        .fact-icon{font-size:2rem;flex-shrink:0;margin-top:2px}
+        .fact h4{font-size:.92rem;font-weight:700;margin-bottom:.2rem}
+        .fact p{color:var(--tx2);font-size:.84rem;line-height:1.55}
+
+        /* Footer */
+        footer{border-top:1px solid var(--bdr);margin-top:2rem;padding:2.5rem 1.5rem;text-align:center}
+        footer .tricolor{width:100px;height:4px;background:linear-gradient(90deg,var(--saffron),var(--white),var(--india-green));border-radius:2px;margin:0 auto 1.5rem}
+        footer p{color:var(--tx3);font-size:.85rem;line-height:1.8}
+        footer .jai{font-family:var(--serif);font-size:1.8rem;font-weight:900;margin-top:1rem;background:linear-gradient(135deg,var(--saffron),var(--white),var(--india-green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+        /* Responsive */
+        @media(max-width:640px){
+            .nav-links{display:none}
+            .hero{padding:4rem 1.2rem 3rem}
+            .section{padding:2.5rem 1.2rem}
+            .video-grid{grid-template-columns:1fr}
+            .quotes{grid-template-columns:1fr}
+            .video-featured .video-wrap{padding-bottom:56.25%}
+        }
+
+        /* Scroll animations */
+        .fade-in{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+        .fade-in.visible{opacity:1;transform:translateY(0)}
+    </style>
+</head>
+<body>
+
+<div class="tricolor-bar"></div>
+
+<header>
+    <nav class="nav">
+        <div class="logo">
+            <span class="logo-flag">🇮🇳</span>
+            India
+        </div>
+        <div class="nav-links">
+            <a href="#anthem" class="active">Anthem</a>
+            <a href="#cinema">Cinema</a>
+            <a href="#speeches">Speeches</a>
+            <a href="#pride">Pride</a>
+        </div>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="ashoka">☸</div>
+    <h1>
+        <div class="line1">Mera Bharat</div>
+        <div class="line2">Mahaan</div>
+        <div class="line3">🇮🇳</div>
+    </h1>
+    <p class="hero-subtitle">
+        A land of a billion dreams, timeless wisdom, and unbreakable spirit.
+        From the peaks of the Himalayas to the shores of Kanyakumari — 
+        this is the story of India.
+    </p>
+    <p class="hero-sanskrit">सत्यमेव जयते — Truth Alone Triumphs</p>
+    <div class="hero-tricolor"></div>
+</section>
+
+<!-- Stats -->
+<section style="padding-bottom:4rem">
+    <div class="stats fade-in">
+        <div class="stat">
+            <div class="stat-num">1.45B</div>
+            <div class="stat-label">People</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">29</div>
+            <div class="stat-label">States</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">22+</div>
+            <div class="stat-label">Languages</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">5000+</div>
+            <div class="stat-label">Years of History</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">40+</div>
+            <div class="stat-label">UNESCO Sites</div>
+        </div>
+    </div>
+</section>
+
+<!-- National Anthem -->
+<section class="anthem-hero" id="anthem">
+    <div class="section-tag saffron">🎤 National Anthem</div>
+    <h2 style="font-family:var(--serif);font-size:1.8rem;font-weight:800;margin-bottom:1rem">जन गण मन — Jana Gana Mana</h2>
+    <div class="anthem-text fade-in">
+        <span class="highlight">जन गण मन अधिनायक जय हे,</span><br>
+        भारत भाग्य विधाता।<br>
+        पंजाब सिन्धु गुजरात मराठा,<br>
+        द्राविड़ उत्कल बंग।<br>
+        विन्ध्य हिमाचल यमुना गंगा,<br>
+        उच्छल जलधि तरंग।<br>
+        तव शुभ नामे जागे,<br>
+        तव शुभ आशिष मांगे,<br>
+        गाहे तव जय गाथा।<br>
+        <span class="highlight">जन गण मंगलदायक जय हे,</span><br>
+        भारत भाग्य विधाता।<br>
+        जय हे, जय हे, जय हे, जय जय जय जय हे॥
+    </div>
+
+    <div class="video-grid">
+        <div class="video-card fade-in">
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/EPSVTnY6PZo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+                <span class="video-badge badge-anthem">Anthem</span>
+                <h4>Jana Gana Mana — National Anthem of India</h4>
+                <p>The complete national anthem performed with full orchestra and chorus. Written by Rabindranath Tagore.</p>
+            </div>
+        </div>
+        <div class="video-card fade-in">
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/Hus1vFgPKag" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+                <span class="video-badge badge-anthem">Anthem</span>
+                <h4>Vande Mataram — The Soul of India</h4>
+                <p>India's national song. Written by Bankim Chandra Chattopadhyay, it inspired millions during the freedom struggle.</p>
+            </div>
+        </div>
+        <div class="video-card fade-in">
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/zT4mO6bJY6Y" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+                <span class="video-badge badge-anthem">Performance</span>
+                <h4>Indian Army Band Performs at Republic Day</h4>
+                <p>Military bands performing the national anthem during the grand Republic Day parade on Rajpath, New Delhi.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Bollywood / Cinema -->
+<section class="section" id="cinema">
+    <div class="section-tag green">🎬 Indian Cinema</div>
+    <h2>Scenes That Made India Proud</h2>
+    <p class="desc">Bollywood has given the world stories of courage, patriotism, and triumph. These iconic scenes defined generations and united a nation.</p>
+
+    <!-- Featured -->
+    <div class="video-featured fade-in">
+        <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/CvKnr_Ip6gQ" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+            <span class="video-badge badge-iconic">⭐ Iconic</span>
+            <h4>Lagaan (2001) — The Final Match</h4>
+            <p>India's entry to the Oscars. An underdog story of villagers taking on British colonizers through cricket. Aamir Khan at his finest — the entire nation held its breath. This scene had audiences standing in theaters.</p>
+        </div>
+    </div>
+
+    <div class="video-grid">
+        <div class="video-card fade-in">
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/2S2NTTphBJo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+                <span class="video-badge badge-movie">Movie</span>
+                <h4>Rang De Basanti — Revolution Scene</h4>
+                <p>A generation awakens. This scene made every young Indian question what they'd sacrifice for their country. The radio speech that gave goosebumps to millions.</p>
+            </div>
+        </div>
+        <div class="video-card fade-in">
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/x_7YlGv9u1g" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+                <span class="video-badge badge-movie">Movie</span>
+                <h4>Dangal — Geeta Phogat Wins Gold</h4>
+                <p>The moment Geeta wins at the Commonwealth Games. Aamir Khan as Mahavir Singh Phogat — a father who believed his daughters could make history. And they did.</p>
+            </div>
+        </div>
+        <div class="video-card fade-in">
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/5qap5aO4i9A" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+                <span class="video-badge badge-movie">Movie</span>
+                <h4>Bhaag Milkha Bhaag — The Final Race</h4>
+                <p>The Flying Sikh's journey from a refugee child to a national hero. This final race scene captures the indomitable spirit of Milkha Singh and of India itself.</p>
+            </div>
+        </div>
+        <div class="video-card fade-in">
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/qGW1GTIPQT8" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+                <span class="video-badge badge-movie">Movie</span>
+                <h4>Chak De! India — "Sattar Minute"</h4>
+                <p>S Kabir Khan's legendary speech. "Sattar minute hain tumhare paas..." This scene united the entire country. Shah Rukh Khan at his absolute best.</p>
+            </div>
+        </div>
+        <div class="video-card fade-in">
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/HwSvDGGE0BQ" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+                <span class="video-badge badge-movie">Movie</span>
+                <h4>Border — "Sandese Aate Hai"</h4>
+                <p>The song that made every Indian tear up. Soldiers at the border remembering home. Sunny Deol and the entire cast brought the Kargil spirit to life on screen.</p>
+            </div>
+        </div>
+        <div class="video-card fade-in">
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/ROrSHEyjRNE" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+                <span class="video-badge badge-iconic">⭐ Classic</span>
+                <h4>Sholay — "Kitne Aadmi The?"</h4>
+                <p>Perhaps the most iconic dialogue in Indian cinema history. Amjad Khan as Gabbar Singh defined the Bollywood villain forever. This scene is etched in every Indian's memory.</p>
+            </div>
+        </div>
+        <div class="video-card fade-in">
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/H3vFFm-pTGY" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+                <span class="video-badge badge-movie">Movie</span>
+                <h4>URI: The Surgical Strike — "How's the Josh?"</h4>
+                <p>"High Sir!" — The battle cry that swept the nation. Vicky Kaushal as Major Vihaan Singh Shergill brought the spirit of India's surgical strikes to the big screen.</p>
+            </div>
+        </div>
+        <div class="video-card fade-in">
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/tU2mPkLMJ4Y" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+                <span class="video-badge badge-iconic">⭐ Classic</span>
+                <h4>Mother India — The Iconic Final Scene</h4>
+                <p>Nargis as Radha — the mother who chose honor over her own son. India's first Oscar-nominated film. A scene that represents the soul of Indian womanhood and sacrifice.</p>
+            </div>
+        </div>
+        <div class="video-card fade-in">
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/kzMOgzf6tqc" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+                <span class="video-badge badge-movie">Movie</span>
+                <h4>Swades — "Yeh Tara Woh Tara"</h4>
+                <p>Shah Rukh Khan brings light to a village — literally. This scene where the entire village sees electricity for the first time is pure magic. "Yeh jo des hai tera, swades hai tera..."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Historic Speeches -->
+<section class="section" id="speeches">
+    <div class="section-tag saffron">🎙️ Historic Moments</div>
+    <h2>Voice of a Nation</h2>
+    <p class="desc">The words that shaped modern India. From the stroke of midnight to the triumph of Chandrayaan.</p>
+
+    <div class="video-grid">
+        <div class="video-card fade-in">
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/XrY8p7cRTwI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+                <span class="video-badge badge-speech">History</span>
+                <h4>Nehru's "Tryst with Destiny" — August 15, 1947</h4>
+                <p>"At the stroke of the midnight hour, when the world sleeps, India will awake to life and freedom." The speech that birthed a nation.</p>
+            </div>
+        </div>
+        <div class="video-card fade-in">
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/PUD3QxeKsQo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+                <span class="video-badge badge-speech">Space</span>
+                <h4>Chandrayaan-3 Moon Landing — ISRO's Triumph</h4>
+                <p>India became the first nation to land near the Moon's south pole. The moment the entire country erupted in celebration. ISRO made every Indian proud.</p>
+            </div>
+        </div>
+        <div class="video-card fade-in">
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/bWn1bnAXeDI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+                <span class="video-badge badge-speech">Cricket</span>
+                <h4>2011 World Cup Final — India Lifts the Cup</h4>
+                <p>Dhoni finishes it in style with a six. India wins the World Cup after 28 years. An entire nation of 1.2 billion people celebrated as one.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quotes -->
+<section class="section">
+    <div class="section-tag green">💬 Words of Wisdom</div>
+    <h2>Voices That Shaped India</h2>
+
+    <div class="quotes fade-in">
+        <div class="quote">
+            <blockquote>If there is one place on the face of this earth where all the dreams of living men have found a home from the very earliest days, it is India.</blockquote>
+            <cite>— Romain Rolland, French Nobel Laureate</cite>
+        </div>
+        <div class="quote">
+            <blockquote>India is the cradle of the human race, the birthplace of human speech, the mother of history, the grandmother of legend, and the great grandmother of tradition.</blockquote>
+            <cite>— Mark Twain</cite>
+        </div>
+        <div class="quote">
+            <blockquote>We owe a lot to the Indians, who taught us how to count, without which no worthwhile scientific discovery could have been made.</blockquote>
+            <cite>— Albert Einstein</cite>
+        </div>
+        <div class="quote">
+            <blockquote>India conquered and dominated China culturally for 20 centuries without ever having to send a single soldier across her border.</blockquote>
+            <cite>— Hu Shih, Chinese Ambassador to the US</cite>
+        </div>
+        <div class="quote">
+            <blockquote>Whenever I have read any part of the Vedas, I have felt that some unearthly and unknown light illuminated me.</blockquote>
+            <cite>— Henry David Thoreau</cite>
+        </div>
+        <div class="quote">
+            <blockquote>Freedom is not worth having if it does not include the freedom to make mistakes.</blockquote>
+            <cite>— Mahatma Gandhi</cite>
+        </div>
+    </div>
+</section>
+
+<!-- Pride -->
+<section class="section" id="pride">
+    <div class="section-tag saffron">✨ Why India Is Great</div>
+    <h2>India's Achievements</h2>
+    <p class="desc">A civilization that gave the world zero, yoga, ayurveda, and so much more. Here are just some of the reasons India makes every Indian proud.</p>
+
+    <div class="facts fade-in">
+        <div class="fact">
+            <div class="fact-icon">🔢</div>
+            <div>
+                <h4>Invention of Zero</h4>
+                <p>Brahmagupta and Aryabhata gave the world the concept of zero and the decimal system — the foundation of modern mathematics and computing.</p>
+            </div>
+        </div>
+        <div class="fact">
+            <div class="fact-icon">🚀</div>
+            <div>
+                <h4>Mars in First Attempt</h4>
+                <p>ISRO's Mangalyaan reached Mars orbit in its very first attempt, at a fraction of the cost of NASA's Maven mission. India became the first Asian nation to reach Mars.</p>
+            </div>
+        </div>
+        <div class="fact">
+            <div class="fact-icon">🌍</div>
+            <div>
+                <h4>World's Largest Democracy</h4>
+                <p>Over 900 million eligible voters. Elections are the largest democratic exercise in human history — conducted peacefully, repeatedly.</p>
+            </div>
+        </div>
+        <div class="fact">
+            <div class="fact-icon">🧘</div>
+            <div>
+                <h4>Birthplace of Yoga</h4>
+                <p>Over 5,000 years old, Yoga is now practiced by over 300 million people worldwide. International Day of Yoga is celebrated in 180+ countries every year.</p>
+            </div>
+        </div>
+        <div class="fact">
+            <div class="fact-icon">💰</div>
+            <div>
+                <h4>5th Largest Economy</h4>
+                <p>From colonial poverty to the world's 5th largest economy by GDP. India's growth story is one of resilience, enterprise, and democratic values.</p>
+            </div>
+        </div>
+        <div class="fact">
+            <div class="fact-icon">🛰️</div>
+            <div>
+                <h4>104 Satellites in One Launch</h4>
+                <p>ISRO set a world record by launching 104 satellites in a single PSLV mission. Cost-effective innovation is India's signature in space exploration.</p>
+            </div>
+        </div>
+        <div class="fact">
+            <div class="fact-icon">🏆</div>
+            <div>
+                <h4>Chess World Champions</h4>
+                <p>Viswanathan Anand ruled world chess for a decade. Now Praggnanandhaa and Gukesh carry the torch — the new generation of Indian chess royalty.</p>
+            </div>
+        </div>
+        <div class="fact">
+            <div class="fact-icon">🏗️</div>
+            <div>
+                <h4>Statue of Unity</h4>
+                <p>The world's tallest statue at 182 meters. A tribute to Sardar Vallabhbhai Patel — the man who united 562 princely states into one nation.</p>
+            </div>
+        </div>
+        <div class="fact">
+            <div class="fact-icon">🎓</div>
+            <div>
+                <h4>First University</h4>
+                <p>Takshashila (700 BC) — the world's first university. Nalanda attracted scholars from across Asia. India was the world's education capital for centuries.</p>
+            </div>
+        </div>
+        <div class="fact">
+            <div class="fact-icon">🌊</div>
+            <div>
+                <h4>Chandrayaan-3: South Pole Landing</h4>
+                <p>First nation to land near the Moon's south pole. India proved that ambition, science, and frugal innovation can conquer the cosmos.</p>
+            </div>
+        </div>
+        <div class="fact">
+            <div class="fact-icon">🎬</div>
+            <div>
+                <h4>World's Largest Film Industry</h4>
+                <p>India produces over 2,000 films per year in 20+ languages. Bollywood alone sells more tickets than Hollywood. Indian cinema is a global cultural force.</p>
+            </div>
+        </div>
+        <div class="fact">
+            <div class="fact-icon">💻</div>
+            <div>
+                <h4>IT Powerhouse</h4>
+                <p>Indian engineers and entrepreneurs power Silicon Valley. CEOs of Google, Microsoft, Adobe, IBM, and Palo Alto Networks are all of Indian origin.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="tricolor"></div>
+    <p>
+        Built with pride and love for India 🇮🇳<br>
+        सत्यमेव जयते — Truth Alone Triumphs<br>
+        जय हिंद
+    </p>
+    <div class="jai">भारत माता की जय 🇮🇳</div>
+</footer>
+
+<script>
+// Fade-in on scroll
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            observer.unobserve(e.target);
+        }
+    });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Active nav on scroll
+const sections = document.querySelectorAll('[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(l => {
+        l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+    });
+});
+</script>
+
+</body>
+</html>
